@@ -14,7 +14,7 @@ public class Day4 {
     private static ArrayList<Integer> barcodeSequences = new ArrayList<>();
 
     private static void run() {
-        ArrayList<String> input = FileOpener.streamOpener(4, true);
+        ArrayList<String> input = FileOpener.streamOpener(4, false);
 
         HashSet<Character> barCodeColors = new HashSet<>();
         for (String line : input) {
@@ -29,13 +29,13 @@ public class Day4 {
                 totalInstructions++;
                 continue;
             }
-            System.out.println(barCodeColors);
+            //System.out.println(barCodeColors);
             getPossibleBarCodes(barCodeColors, line);
             barcodeSequences.sort(Comparator.naturalOrder());
             totalInstructions += barcodeSequences.get(0);
         }
 
-        System.out.println(input);
+        //System.out.println(input);
         System.out.println(totalInstructions);
     }
 
@@ -46,7 +46,11 @@ public class Day4 {
                 getPossibleBarCodes(barCodeColors, line.replaceFirst("\\?", Character.toString(c)));
             }
         } else {
-            barcodeSequences.add(getBarcodeSequence(line));
+            int barcodeSequence = getBarcodeSequence(line);
+            //System.out.println(barcodeSequence);
+            if (barcodeSequence < 1)
+                return;
+            barcodeSequences.add(barcodeSequence);
             return;
         }
 
@@ -54,26 +58,33 @@ public class Day4 {
     }
 
     private static int getBarcodeSequence(String barCode) {
-        int sequenceLenght = 0;
-        while (sequenceLenght < barCode.length()) {
-            String sequence = barCode.substring(0,sequenceLenght);
-            sequenceLenght = sequence.length();
-            sequenceLenght++;
-            for(int i = sequenceLenght; i < barCode.length(); i+=sequenceLenght){
-                if(i+sequenceLenght > barCode.length()){
-                    for(int j = 0; j < barCode.substring(i).length(); j++){
-                        if(barCode.substring(i, i+sequenceLenght).charAt(j) != sequence.charAt(j)){
-                            return -1;
-                        }
-                    }
-                    return sequenceLenght;
-                }
-                if(!barCode.substring(i, i+sequenceLenght).equals(sequence)){
-                    return -1;
-                }
+        int sequenceLenght;
+        for (sequenceLenght = 1; sequenceLenght < barCode.length(); sequenceLenght++) {
+            String sequence = barCode.substring(0, sequenceLenght);
+            if(isValid(sequence, barCode)){
+                return sequenceLenght;
             }
         }
         return sequenceLenght;
+    }
+
+    private static boolean isValid(String sequence, String barCode){
+        int sequenceLenght = sequence.length();
+        for(int i = sequenceLenght; i < barCode.length(); i+=sequenceLenght){
+            if(i+sequenceLenght > barCode.length()){
+                for(int j = 0; j < barCode.substring(i).length(); j++){
+                    if(barCode.substring(i).charAt(j) != sequence.charAt(j)){
+                        return false;
+                    }
+                }
+                return true;
+            }
+            if(!barCode.substring(i, i+sequenceLenght).equals(sequence)){
+                return false;
+            }
+        }
+
+        return true;
     }
 
     public static void main(String[] args) {
