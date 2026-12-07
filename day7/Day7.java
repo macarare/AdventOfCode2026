@@ -8,7 +8,7 @@ import library.Tuple;
 
 public class Day7 {
 
-    private static final HashMap<String, String> input = new HashMap();
+    private static final HashMap<String, String> input = new HashMap<>();
     private static final HashMap<String, Tuple<Integer, Integer>> pointLocations = new HashMap<>();
 
     private static void run() {
