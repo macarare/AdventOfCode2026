@@ -17,7 +17,7 @@ import java.util.regex.Pattern;
 public class GetPuzzle {
 
     private static final int YEAR = 2026;
-    private static final int DAY = 5;
+    private static final int DAY = 7;
 
     public static void main(String[] args) throws IOException, InterruptedException {
         int day = DAY;

@@ -7,13 +7,12 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
-
 import library.FileOpener;
 
 public class Day6 {
 
-    private static HashMap<Integer, HashSet<Integer>> connections = new HashMap<>();
-    private static HashMap<Integer, Integer> weights = new HashMap<>();
+    private static final HashMap<Integer, HashSet<Integer>> connections = new HashMap<>();
+    private static final HashMap<Integer, Integer> weights = new HashMap<>();
     private static HashSet<Integer> nextConnection = new HashSet<>();
 
     private static void run() {
@@ -22,8 +21,8 @@ public class Day6 {
         for (String line : input) {
             String origin = line.split("-")[0];
             for (String destination : line.split("-")[1].split(",")) {
-                connections.computeIfAbsent(Integer.parseInt(origin), key -> new HashSet<>()).add(Integer.parseInt(destination));
-                connections.computeIfAbsent(Integer.parseInt(destination), key -> new HashSet<>()).add(Integer.parseInt(origin));
+                connections.computeIfAbsent(Integer.valueOf(origin), key -> new HashSet<>()).add(Integer.valueOf(destination));
+                connections.computeIfAbsent(Integer.valueOf(destination), key -> new HashSet<>()).add(Integer.valueOf(origin));
             }
         }
 
@@ -34,7 +33,7 @@ public class Day6 {
             }
         }
 
-        while (nextConnection.size() > 0) {
+        while (!nextConnection.isEmpty()) {
             HashSet<Integer> aux = new HashSet<>(nextConnection);
             nextConnection = new HashSet<>();
             for (Integer origin : aux) {
